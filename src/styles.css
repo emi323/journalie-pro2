@@ -1,0 +1,2803 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "journalie";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #fffdfa;
+  --color-base-200: #f8f6f1;
+  --color-base-300: #ebe7df;
+  --color-base-content: #4a4f4a;
+
+  --color-primary: #9fb79b;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #c8bfdc;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #b7cad5;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #6b706b;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #b7cad5;
+  --color-success: #b8d8bc;
+  --color-warning: #e8cfab;
+  --color-error: #d8b0b5;
+
+  --radius-selector: 1rem;
+  --radius-field: 1rem;
+  --radius-box: 1.5rem;
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+}
+
+/* =========================================================
+   GENERAL ANIMATIONS
+========================================================= */
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.25s ease-out both;
+}
+
+.animate-step-slide {
+  animation: stepSlide 0.3s ease-out both;
+}
+
+.animate-therapy-card {
+  animation: therapyCardIn 0.35s ease-out both;
+}
+
+.animate-therapy-modal {
+  animation: therapyModalIn 0.26s ease-out both;
+}
+
+.animate-therapy-step {
+  animation: therapyStepIn 0.3s ease-out both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stepSlide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes therapyPageIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes therapyCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes therapyModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes therapyStepIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   THERAPY PAGE
+========================================================= */
+
+.therapy-page {
+  animation: therapyPageIn 0.35s ease-out both;
+}
+
+.therapy-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  opacity: 0.5;
+}
+
+/* =========================================================
+   EXERCISE LIBRARY
+========================================================= */
+
+.therapy-library {
+  position: relative;
+  overflow: hidden;
+}
+
+.therapy-library::before {
+  content: "";
+
+  position: absolute;
+  top: -90px;
+  right: -90px;
+
+  width: 220px;
+  height: 220px;
+
+  border-radius: 999px;
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 10%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.therapy-exercise-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  text-align: left;
+
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.04);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.therapy-exercise-card:hover {
+  transform: translateY(-4px);
+
+  border-color: color-mix(
+    in oklab,
+    var(--color-primary) 35%,
+    var(--color-base-300)
+  );
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 3%,
+    var(--color-base-100)
+  );
+
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.08);
+}
+
+.therapy-exercise-icon {
+  display: grid;
+  place-items: center;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  border-radius: 0.9rem;
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 11%,
+    var(--color-base-100)
+  );
+
+  color: var(--color-primary);
+
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.therapy-modal {
+  border: 1px solid var(--color-base-300);
+
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.2);
+}
+
+.therapy-game-shell {
+  margin-top: 1.5rem;
+}
+
+/* =========================================================
+   STEP-BY-STEP WORKSHEET
+========================================================= */
+
+.therapy-step-card {
+  padding: 1.4rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.04);
+}
+
+.therapy-help-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  margin-bottom: 1.25rem;
+
+  padding: 1rem;
+
+  border-radius: var(--radius-box);
+
+  background: color-mix(
+    in oklab,
+    var(--color-secondary) 10%,
+    var(--color-base-100)
+  );
+}
+
+.therapy-example-box {
+  margin-top: 1.25rem;
+
+  padding: 1rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: color-mix(
+    in oklab,
+    var(--color-base-200) 70%,
+    var(--color-base-100)
+  );
+}
+
+.therapy-checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.therapy-checkbox-field:hover {
+  background: var(--color-base-200);
+
+  border-color: color-mix(
+    in oklab,
+    var(--color-primary) 30%,
+    var(--color-base-300)
+  );
+}
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+.therapy-calendar-box {
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: color-mix(
+    in oklab,
+    var(--color-secondary) 7%,
+    var(--color-base-100)
+  );
+}
+
+/* =========================================================
+   SHARED GAME CARDS
+========================================================= */
+
+.therapy-game-card {
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.04);
+}
+
+.therapy-game-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+
+  padding: 1.25rem;
+
+  border: 1px solid
+    color-mix(
+      in oklab,
+      var(--color-primary) 10%,
+      var(--color-base-300)
+    );
+
+  border-radius: var(--radius-box);
+
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(
+        in oklab,
+        var(--color-primary) 8%,
+        var(--color-base-100)
+      ),
+      color-mix(
+        in oklab,
+        var(--color-secondary) 8%,
+        var(--color-base-100)
+      )
+    );
+}
+
+.therapy-game-intro-icon {
+  flex: none;
+
+  display: grid;
+  place-items: center;
+
+  min-width: 3.4rem;
+  height: 3.4rem;
+
+  border-radius: 1rem;
+
+  background: var(--color-base-100);
+
+  font-size: 1.8rem;
+
+  box-shadow: 0 4px 15px rgb(0 0 0 / 0.06);
+}
+
+.therapy-game-feedback {
+  padding: 1rem;
+
+  border: 1px solid
+    color-mix(
+      in oklab,
+      var(--color-success) 18%,
+      var(--color-base-300)
+    );
+
+  border-radius: var(--radius-box);
+
+  background: color-mix(
+    in oklab,
+    var(--color-success) 8%,
+    var(--color-base-100)
+  );
+
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   LEAVES ON A STREAM
+========================================================= */
+
+.stream-scene {
+  position: relative;
+
+  height: 20rem;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(
+        in oklab,
+        var(--color-info) 8%,
+        var(--color-base-100)
+      ),
+      color-mix(
+        in oklab,
+        var(--color-success) 10%,
+        var(--color-base-100)
+      )
+    );
+}
+
+.stream-sky {
+  position: absolute;
+
+  inset: 0 0 65% 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.6),
+      transparent
+    );
+}
+
+.stream-water {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  top: 27%;
+  bottom: 25%;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(
+        in oklab,
+        var(--color-info) 28%,
+        var(--color-base-100)
+      ),
+      color-mix(
+        in oklab,
+        var(--color-info) 15%,
+        var(--color-base-100)
+      )
+    );
+}
+
+.stream-bank {
+  position: absolute;
+
+  left: -5%;
+
+  width: 110%;
+  height: 29%;
+
+  border-radius: 50%;
+
+  background: color-mix(
+    in oklab,
+    var(--color-success) 24%,
+    var(--color-base-100)
+  );
+}
+
+.stream-bank-top {
+  top: 4%;
+
+  transform: translateY(-45%);
+}
+
+.stream-bank-bottom {
+  bottom: 0;
+
+  transform: translateY(45%);
+}
+
+.stream-ripple {
+  position: absolute;
+
+  left: -20%;
+
+  width: 140%;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 0.55);
+
+  animation: streamRipple 5s linear infinite;
+}
+
+.ripple-one {
+  top: 24%;
+}
+
+.ripple-two {
+  top: 52%;
+
+  animation-duration: 6.5s;
+}
+
+.ripple-three {
+  top: 78%;
+
+  animation-duration: 4.5s;
+}
+
+.floating-leaf {
+  position: absolute;
+
+  left: -240px;
+
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  animation: leafTravel 9.5s linear forwards;
+}
+
+.leaf-icon {
+  font-size: 2rem;
+
+  animation: leafRock 2s ease-in-out infinite;
+}
+
+.leaf-message {
+  max-width: 14rem;
+
+  padding: 0.55rem 0.8rem;
+
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 0.88);
+
+  backdrop-filter: blur(8px);
+
+  font-size: 0.75rem;
+
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.08);
+}
+
+.stream-empty {
+  pointer-events: none;
+
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  text-align: center;
+}
+
+@keyframes leafTravel {
+  0% {
+    left: -240px;
+
+    opacity: 0;
+
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  35% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+
+  65% {
+    transform: translateY(8px) rotate(-5deg);
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% + 240px);
+
+    opacity: 0;
+
+    transform: translateY(-4px) rotate(5deg);
+  }
+}
+
+@keyframes leafRock {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes streamRipple {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100px);
+  }
+}
+
+/* =========================================================
+   BODY EMOTION MAP
+========================================================= */
+
+.body-map-svg {
+  display: block;
+
+  width: 100%;
+  max-width: 21rem;
+  height: 37rem;
+
+  margin: 1rem auto 0;
+
+  cursor: crosshair;
+}
+
+.body-outline {
+  fill: color-mix(
+    in oklab,
+    var(--color-base-200) 82%,
+    var(--color-base-100)
+  );
+
+  stroke: color-mix(
+    in oklab,
+    var(--color-base-content) 45%,
+    transparent
+  );
+
+  stroke-width: 3;
+  stroke-linejoin: round;
+
+  transition: fill 0.2s ease;
+}
+
+.body-outline:hover {
+  fill: color-mix(
+    in oklab,
+    var(--color-primary) 6%,
+    var(--color-base-200)
+  );
+}
+
+.body-emotion-marker {
+  fill: color-mix(
+    in oklab,
+    var(--color-secondary) 62%,
+    transparent
+  );
+
+  stroke: var(--color-base-100);
+
+  stroke-width: 3;
+
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.12));
+
+  animation: markerPop 0.3s ease-out;
+}
+
+.body-pending-marker {
+  fill: color-mix(
+    in oklab,
+    var(--color-primary) 30%,
+    transparent
+  );
+
+  stroke: var(--color-primary);
+
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+
+  animation: markerPulse 1.1s ease-in-out infinite;
+}
+
+.body-marker-summary {
+  padding: 0.8rem;
+
+  border-radius: 0.9rem;
+
+  background: var(--color-base-200);
+}
+
+@keyframes markerPop {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes markerPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   EMOTION WAVE
+========================================================= */
+
+.emotion-wave-chart {
+  display: flex;
+
+  height: 13rem;
+
+  align-items: flex-end;
+  gap: 0.45rem;
+
+  margin-top: 1.25rem;
+}
+
+.emotion-wave-column {
+  display: flex;
+
+  flex: 1;
+
+  height: 100%;
+
+  flex-direction: column;
+  justify-content: flex-end;
+
+  text-align: center;
+
+  font-size: 0.7rem;
+
+  opacity: 0.75;
+}
+
+.emotion-wave-bar {
+  width: 100%;
+
+  min-height: 4px;
+
+  border-radius: 0.55rem 0.55rem 0 0;
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 62%,
+    transparent
+  );
+
+  transition: height 0.35s ease;
+}
+
+/* =========================================================
+   THOUGHT DETECTIVE
+========================================================= */
+
+.evidence-column {
+  min-height: 12rem;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+.evidence-supports {
+  background: color-mix(
+    in oklab,
+    var(--color-error) 7%,
+    var(--color-base-100)
+  );
+}
+
+.evidence-challenges {
+  background: color-mix(
+    in oklab,
+    var(--color-success) 7%,
+    var(--color-base-100)
+  );
+}
+
+.evidence-card {
+  padding: 0.8rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: 0.8rem;
+
+  background: var(--color-base-100);
+
+  font-size: 0.85rem;
+
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.04);
+
+  animation: therapyCardIn 0.25s ease-out both;
+}
+
+/* =========================================================
+   COMPULSION DELAY TIMER
+========================================================= */
+
+.therapy-timer {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+
+  font-weight: 800;
+
+  letter-spacing: -0.05em;
+}
+
+/* =========================================================
+   PARTS ROOM
+========================================================= */
+
+.parts-room {
+  position: relative;
+
+  min-height: 27rem;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(
+        in oklab,
+        var(--color-primary) 9%,
+        transparent
+      ),
+      transparent 35%
+    ),
+    var(--color-base-200);
+}
+
+.parts-self {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  display: grid;
+
+  width: 7rem;
+  height: 7rem;
+
+  place-items: center;
+
+  transform: translate(-50%, -50%);
+
+  border: 4px solid
+    color-mix(
+      in oklab,
+      var(--color-primary) 24%,
+      transparent
+    );
+
+  border-radius: 999px;
+
+  background: var(--color-base-100);
+
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.07);
+}
+
+.parts-card {
+  position: absolute;
+
+  transform: translate(-50%, -50%);
+
+  padding: 0.7rem 1rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: 1rem;
+
+  background: var(--color-base-100);
+
+  box-shadow: 0 5px 16px rgb(0 0 0 / 0.07);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.parts-card:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.1);
+}
+
+/* =========================================================
+   SHAME EXERCISES
+========================================================= */
+
+.shame-mirror {
+  min-height: 19rem;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  transition:
+    transform 0.5s ease,
+    background 0.4s ease;
+}
+
+.shame-mirror-dark {
+  background: color-mix(
+    in oklab,
+    var(--color-error) 7%,
+    var(--color-base-100)
+  );
+}
+
+.shame-mirror-hidden {
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-base-200),
+      var(--color-base-100)
+    );
+}
+
+.shame-mirror-light {
+  background: color-mix(
+    in oklab,
+    var(--color-success) 7%,
+    var(--color-base-100)
+  );
+
+  animation: mirrorTurn 0.45s ease-out both;
+}
+
+.voice-column {
+  min-height: 13rem;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+.voice-shame {
+  background: color-mix(
+    in oklab,
+    var(--color-error) 8%,
+    var(--color-base-100)
+  );
+}
+
+.voice-balanced {
+  background: color-mix(
+    in oklab,
+    var(--color-success) 8%,
+    var(--color-base-100)
+  );
+}
+
+.voice-card {
+  padding: 0.8rem;
+
+  border-radius: 0.8rem;
+
+  background: var(--color-base-100);
+
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.04);
+
+  animation: therapyCardIn 0.25s ease-out both;
+}
+
+.shield-stage {
+  display: grid;
+
+  min-height: 13rem;
+
+  place-items: center;
+
+  border-radius: var(--radius-box);
+
+  background:
+    radial-gradient(
+      circle,
+      color-mix(
+        in oklab,
+        var(--color-warning) 11%,
+        transparent
+      ),
+      transparent 65%
+    );
+}
+
+.shield-shape {
+  display: grid;
+
+  width: 10rem;
+  height: 11rem;
+
+  place-items: center;
+
+  clip-path:
+    polygon(
+      50% 0,
+      95% 17%,
+      86% 72%,
+      50% 100%,
+      14% 72%,
+      5% 17%
+    );
+
+  background: color-mix(
+    in oklab,
+    var(--color-warning) 22%,
+    var(--color-base-100)
+  );
+
+  animation: shieldFloat 3s ease-in-out infinite;
+}
+
+@keyframes mirrorTurn {
+  from {
+    opacity: 0.4;
+    transform: rotateY(90deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes shieldFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =========================================================
+   SLEEP / CBT-I
+========================================================= */
+
+.sleep-clock-card {
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      color-mix(
+        in oklab,
+        var(--color-secondary) 11%,
+        transparent
+      ),
+      transparent 70%
+    ),
+    var(--color-base-100);
+}
+
+.sleep-clock-svg {
+  width: 100%;
+}
+
+.sleep-clock-face {
+  fill: var(--color-base-200);
+
+  stroke: color-mix(
+    in oklab,
+    var(--color-base-content) 50%,
+    transparent
+  );
+
+  stroke-width: 3;
+}
+
+.clock-dot {
+  stroke: var(--color-base-100);
+
+  stroke-width: 3;
+
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.14));
+
+  transition:
+    cx 0.25s ease,
+    cy 0.25s ease;
+}
+
+.clock-bed {
+  fill: var(--color-primary);
+}
+
+.clock-sleep {
+  fill: var(--color-secondary);
+}
+
+.clock-wake {
+  fill: var(--color-warning);
+}
+
+.clock-out {
+  fill: var(--color-success);
+}
+
+.sleep-clock-legend {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 0.4rem;
+
+  margin-top: 1rem;
+
+  font-size: 0.75rem;
+
+  opacity: 0.6;
+}
+
+.routine-empty {
+  margin-top: 1rem;
+
+  padding: 2rem 1rem;
+
+  border: 1px dashed var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  text-align: center;
+
+  font-size: 0.85rem;
+
+  opacity: 0.45;
+}
+
+.routine-item {
+  display: flex;
+
+  align-items: center;
+  gap: 0.7rem;
+
+  padding: 0.8rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: 0.9rem;
+
+  background: var(--color-base-200);
+
+  animation: therapyCardIn 0.25s ease-out both;
+}
+
+.routine-number {
+  display: grid;
+
+  width: 1.8rem;
+  height: 1.8rem;
+
+  flex: none;
+
+  place-items: center;
+
+  border-radius: 999px;
+
+  background: var(--color-primary);
+
+  color: var(--color-primary-content);
+
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* =========================================================
+   THERAPY FORM POLISH
+========================================================= */
+
+.therapy-page .textarea,
+.therapy-page .input,
+.therapy-page .select {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.therapy-page .textarea:focus,
+.therapy-page .input:focus,
+.therapy-page .select:focus {
+  border-color: var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px
+    color-mix(
+      in oklab,
+      var(--color-primary) 12%,
+      transparent
+    );
+}
+
+.therapy-page .progress {
+  overflow: hidden;
+}
+
+/* =========================================================
+   BUDGET PAGE
+========================================================= */
+
+.budget-page {
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 2rem;
+
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.budget-card {
+  position: relative;
+
+  padding: 1.4rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  box-shadow: 0 3px 16px rgb(0 0 0 / 0.035);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.budget-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.055);
+}
+
+.budget-summary-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-base-100),
+      color-mix(
+        in oklab,
+        var(--color-primary) 4%,
+        var(--color-base-100)
+      )
+    );
+
+  box-shadow: 0 3px 14px rgb(0 0 0 / 0.035);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.budget-summary-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.06);
+}
+
+.budget-summary-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 7rem;
+  height: 7rem;
+
+  right: -3.5rem;
+  bottom: -4rem;
+
+  border-radius: 999px;
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 10%,
+    transparent
+  );
+}
+
+.budget-summary-icon {
+  display: grid;
+
+  width: 2.8rem;
+  height: 2.8rem;
+
+  place-items: center;
+
+  border-radius: 1rem;
+
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 10%,
+    var(--color-base-100)
+  );
+
+  font-size: 1.35rem;
+}
+
+.budget-transaction {
+  display: flex;
+
+  align-items: center;
+  gap: 0.8rem;
+
+  padding: 0.8rem;
+
+  border: 1px solid transparent;
+  border-radius: 1rem;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.budget-transaction:hover {
+  transform: translateX(3px);
+
+  border-color: var(--color-base-300);
+
+  background: var(--color-base-200);
+}
+
+.budget-transaction-icon {
+  display: grid;
+
+  width: 2.6rem;
+  height: 2.6rem;
+
+  flex: none;
+
+  place-items: center;
+
+  border-radius: 0.9rem;
+
+  background: color-mix(
+    in oklab,
+    var(--color-secondary) 9%,
+    var(--color-base-100)
+  );
+
+  font-size: 1.15rem;
+}
+
+.budget-empty {
+  padding: 3rem 1rem;
+
+  border: 1px dashed var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  text-align: center;
+
+  background: var(--color-base-200);
+}
+
+.budget-reflection {
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(
+        in oklab,
+        var(--color-secondary) 7%,
+        var(--color-base-100)
+      ),
+      var(--color-base-100)
+    );
+}
+
+.budget-page .input,
+.budget-page .select,
+.budget-page .textarea {
+  background: color-mix(
+    in oklab,
+    var(--color-base-200) 45%,
+    var(--color-base-100)
+  );
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.budget-page .input:focus,
+.budget-page .select:focus,
+.budget-page .textarea:focus {
+  border-color: var(--color-primary);
+
+  background: var(--color-base-100);
+
+  box-shadow:
+    0 0 0 3px
+    color-mix(
+      in oklab,
+      var(--color-primary) 12%,
+      transparent
+    );
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .therapy-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .therapy-game-intro {
+    flex-direction: column;
+  }
+
+  .stream-scene {
+    height: 17rem;
+  }
+
+  .body-map-svg {
+    height: 30rem;
+  }
+
+  .parts-room {
+    min-height: 23rem;
+  }
+
+  .parts-card {
+    max-width: 7rem;
+
+    padding: 0.55rem 0.75rem;
+
+    font-size: 0.75rem;
+  }
+
+  .therapy-modal {
+    padding: 1.1rem;
+  }
+
+  .sleep-clock-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-item {
+    flex-wrap: wrap;
+  }
+
+  .budget-page {
+    padding: 1.25rem 1rem;
+  }
+
+  .budget-card {
+    padding: 1rem;
+  }
+
+  .budget-transaction {
+    gap: 0.55rem;
+  }
+}
+/* =========================================================
+   PLANNER / SINGLE NOTE
+========================================================= */
+
+.planner-page {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem;
+
+  background:
+    radial-gradient(
+      circle at top,
+      color-mix(
+        in oklab,
+        var(--color-warning) 6%,
+        var(--color-base-200)
+      ),
+      var(--color-base-200) 58%
+    );
+}
+
+.planner-shell {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   NOTEBOOK COVER
+========================================================= */
+
+.planner-cover {
+  position: relative;
+
+  width: 100%;
+  padding: 0.85rem;
+
+  border-radius: 1.6rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      #6d4a31,
+      #513520
+    );
+
+  box-shadow:
+    0 30px 70px rgb(55 38 25 / 0.2),
+    inset 0 0 20px rgb(0 0 0 / 0.24);
+
+  animation: plannerIn 0.35s ease-out both;
+}
+
+.planner-cover::before {
+  content: "";
+
+  position: absolute;
+  inset: 0.45rem;
+
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 1.15rem;
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAPER
+========================================================= */
+
+.planner-book {
+  position: relative;
+
+  min-height: 760px;
+
+  overflow: hidden;
+
+  border-radius: 0.85rem;
+
+  background: #fffdf6;
+
+  box-shadow:
+    inset 0 0 28px rgb(70 50 30 / 0.05),
+    0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.planner-page-sheet {
+  position: relative;
+
+  width: 100%;
+  min-height: 760px;
+
+  padding:
+    3rem
+    3rem
+    4rem
+    5.6rem;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 37px,
+      rgb(218 209 191 / 0.58) 38px
+    ),
+    #fffdf6;
+}
+
+/* red notebook margin */
+
+.planner-page-sheet::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 4.25rem;
+
+  width: 1px;
+
+  background:
+    rgb(197 127 127 / 0.4);
+}
+
+/* subtle paper glow */
+
+.planner-page-sheet::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.25),
+      transparent 18%,
+      transparent 82%,
+      rgb(180 155 125 / 0.025)
+    );
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.planner-header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 1.25rem;
+
+  margin-bottom: 1.8rem;
+
+  padding-bottom: 1rem;
+
+  border-bottom: 2px solid #e3dac7;
+}
+
+.planner-eyebrow {
+  margin: 0 0 0.35rem;
+
+  font-size: 0.66rem;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  color: #9a826d;
+}
+
+.planner-title {
+  margin: 0;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: clamp(
+    2rem,
+    5vw,
+    2.8rem
+  );
+
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+
+  color: #332820;
+}
+
+.planner-date {
+  margin-top: 0.35rem;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  color: #796654;
+}
+
+.planner-subtitle {
+  margin-top: 0.4rem;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+
+  color: rgb(51 40 32 / 0.48);
+}
+
+/* =========================================================
+   DATE CONTROLS
+========================================================= */
+
+.planner-date-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 0.35rem;
+
+  flex-shrink: 0;
+}
+
+.planner-date-button,
+.planner-today-button {
+  height: 36px;
+
+  border: 1px solid #e3dac7;
+  border-radius: 0.75rem;
+
+  background: rgb(255 255 255 / 0.52);
+
+  color: #796654;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.planner-date-button {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+
+  padding: 0;
+}
+
+.planner-today-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.4rem;
+
+  padding: 0 0.75rem;
+
+  background:
+    color-mix(
+      in oklab,
+      var(--color-primary) 11%,
+      white
+    );
+
+  color: #667663;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.planner-date-button:hover,
+.planner-today-button:hover {
+  transform: translateY(-1px);
+
+  border-color: #cfc3ad;
+
+  background: rgb(255 255 255 / 0.82);
+
+  box-shadow:
+    0 4px 10px rgb(65 50 35 / 0.07);
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.planner-section,
+.planner-notes-section {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 1.5rem;
+}
+
+.planner-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 0.45rem;
+
+  font-size: 0.66rem;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  color: rgb(79 61 47 / 0.5);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.planner-empty {
+  display: flex;
+  align-items: center;
+
+  min-height: 50px;
+
+  border-bottom:
+    1px solid rgb(225 217 198 / 0.72);
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.82rem;
+
+  color: rgb(52 42 35 / 0.34);
+}
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+.planner-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.planner-row {
+  display: grid;
+
+  grid-template-columns:
+    28px
+    68px
+    minmax(0, 1fr)
+    32px;
+
+  align-items: center;
+
+  gap: 0.65rem;
+
+  min-height: 50px;
+
+  border-bottom:
+    1px solid rgb(225 217 198 / 0.72);
+
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.planner-row:hover {
+  background:
+    rgb(255 255 255 / 0.34);
+}
+
+.planner-check {
+  display: grid;
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #9a8b7b;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.planner-check:hover {
+  transform: scale(1.05);
+
+  background:
+    color-mix(
+      in oklab,
+      var(--color-primary) 10%,
+      white
+    );
+}
+
+.planner-check-done {
+  background:
+    color-mix(
+      in oklab,
+      var(--color-primary) 26%,
+      white
+    );
+
+  color: #60765d;
+}
+
+.planner-label {
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+
+  color: #8c7662;
+}
+
+.planner-task {
+  min-width: 0;
+
+  overflow: hidden;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.9rem;
+
+  color: #342a23;
+
+  text-overflow: ellipsis;
+}
+
+.planner-task-done {
+  text-decoration: line-through;
+
+  opacity: 0.38;
+}
+
+.planner-delete {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0.7rem;
+
+  background: transparent;
+
+  color: rgb(91 71 55 / 0.27);
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.planner-delete:hover {
+  transform: scale(1.04);
+
+  background:
+    color-mix(
+      in oklab,
+      var(--color-error) 12%,
+      white
+    );
+
+  color: #8a5e63;
+}
+
+/* =========================================================
+   ADD TASK
+========================================================= */
+
+.planner-add-row {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    110px
+    minmax(0, 1fr)
+    auto;
+
+  gap: 0.65rem;
+
+  margin-top: 1rem;
+}
+
+.planner-time-input,
+.planner-task-input {
+  min-height: 42px;
+
+  border:
+    1px solid rgb(222 213 195 / 0.85);
+
+  border-radius: 0.85rem;
+
+  outline: none;
+
+  background:
+    rgb(255 255 255 / 0.42);
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.82rem;
+
+  color: #342a23;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.planner-time-input {
+  padding: 0 0.7rem;
+}
+
+.planner-task-input {
+  width: 100%;
+
+  padding: 0 0.85rem;
+}
+
+.planner-time-input:focus,
+.planner-task-input:focus {
+  border-color:
+    color-mix(
+      in oklab,
+      var(--color-primary) 60%,
+      #d8cfbd
+    );
+
+  background:
+    rgb(255 255 255 / 0.78);
+
+  box-shadow:
+    0 0 0 3px
+    color-mix(
+      in oklab,
+      var(--color-primary) 10%,
+      transparent
+    );
+}
+
+.planner-task-input::placeholder {
+  color: rgb(52 42 35 / 0.28);
+}
+
+.planner-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.4rem;
+
+  min-height: 42px;
+
+  padding: 0 1rem;
+
+  border: 0;
+  border-radius: 0.85rem;
+
+  background: var(--color-primary);
+
+  color: var(--color-primary-content);
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 10px
+    rgb(70 95 68 / 0.12);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.planner-add-button:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 16px
+    rgb(70 95 68 / 0.17);
+
+  filter: brightness(0.98);
+}
+
+/* =========================================================
+   NOTES
+========================================================= */
+
+.planner-note {
+  width: 100%;
+  min-height: 190px;
+
+  resize: vertical;
+
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.84rem;
+
+  line-height: 38px;
+
+  color: rgb(52 42 35 / 0.7);
+}
+
+.planner-note::placeholder {
+  color: rgb(52 42 35 / 0.3);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.planner-footer {
+  position: absolute;
+
+  right: 2rem;
+  bottom: 1.5rem;
+
+  z-index: 2;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 0.68rem;
+
+  color: rgb(52 42 35 / 0.3);
+}
+
+/* =========================================================
+   PLANNER ANIMATION
+========================================================= */
+
+@keyframes plannerIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(10px)
+      scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* =========================================================
+   PLANNER TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .planner-page {
+    padding: 1rem;
+  }
+
+  .planner-cover {
+    padding: 0.65rem;
+  }
+
+  .planner-book,
+  .planner-page-sheet {
+    min-height: 680px;
+  }
+
+  .planner-page-sheet {
+    padding:
+      2rem
+      1.5rem
+      3rem
+      4rem;
+  }
+
+  .planner-page-sheet::before {
+    left: 3rem;
+  }
+
+  .planner-add-row {
+    grid-template-columns:
+      100px
+      1fr;
+  }
+
+  .planner-add-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   PLANNER MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .planner-page {
+    padding: 0.75rem;
+  }
+
+  .planner-cover {
+    padding: 0.5rem;
+
+    border-radius: 1.2rem;
+  }
+
+  .planner-book {
+    border-radius: 0.7rem;
+  }
+
+  .planner-page-sheet {
+    padding:
+      1.5rem
+      1rem
+      3rem
+      3rem;
+  }
+
+  .planner-page-sheet::before {
+    left: 2.25rem;
+  }
+
+  .planner-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planner-date-controls {
+    margin-top: 0.35rem;
+  }
+
+  .planner-row {
+    grid-template-columns:
+      24px
+      50px
+      minmax(0, 1fr)
+      28px;
+
+    gap: 0.4rem;
+  }
+
+  .planner-label {
+    font-size: 0.7rem;
+  }
+
+  .planner-task {
+    font-size: 0.8rem;
+  }
+
+  .planner-add-row {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-add-button {
+    grid-column: auto;
+  }
+
+  .planner-title {
+    font-size: 2rem;
+  }
+
+  .planner-footer {
+    right: 1rem;
+  }
+}/* =========================================================
+   WORKOUT PLAN
+========================================================= */
+
+.workout-page {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 2rem;
+
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.workout-header {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 2rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.workout-title {
+  margin-top: 0.35rem;
+
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 750;
+
+  letter-spacing: -0.045em;
+}
+
+.workout-subtitle {
+  max-width: 40rem;
+
+  margin-top: 0.6rem;
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  opacity: 0.55;
+}
+
+.workout-week-picker {
+  display: flex;
+  align-items: center;
+
+  gap: 0.75rem;
+
+  padding: 0.5rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: 1rem;
+
+  background: var(--color-base-100);
+}
+
+.workout-week-picker button {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 0;
+  border-radius: 0.7rem;
+
+  background: var(--color-base-200);
+
+  cursor: pointer;
+}
+
+.workout-week-picker button:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.workout-week-picker span {
+  min-width: 72px;
+
+  text-align: center;
+
+  font-size: 0.8rem;
+}
+
+.workout-progress-card {
+  margin-bottom: 1.5rem;
+
+  padding: 1.2rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+}
+
+.workout-progress-card > div {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 0.7rem;
+
+  font-size: 0.78rem;
+}
+
+.workout-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.8rem;
+}
+
+.workout-day-card {
+  display: flex;
+
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.workout-day-card:hover {
+  transform: translateY(-2px);
+
+  border-color:
+    color-mix(
+      in oklab,
+      var(--color-primary) 30%,
+      var(--color-base-300)
+    );
+
+  box-shadow:
+    0 10px 24px
+    rgb(0 0 0 / 0.05);
+}
+
+.workout-day-done {
+  background:
+    color-mix(
+      in oklab,
+      var(--color-success) 9%,
+      var(--color-base-100)
+    );
+}
+
+.workout-day-icon {
+  display: grid;
+  place-items: center;
+
+  width: 2.8rem;
+  height: 2.8rem;
+
+  flex: none;
+
+  border-radius: 1rem;
+
+  background:
+    color-mix(
+      in oklab,
+      var(--color-primary) 10%,
+      var(--color-base-100)
+    );
+
+  color: var(--color-primary);
+}
+
+.workout-day-label {
+  margin-bottom: 0.2rem;
+
+  font-size: 0.65rem;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  opacity: 0.4;
+}
+
+.workout-day-card h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.workout-day-card p:not(.workout-day-label) {
+  margin-top: 0.2rem;
+
+  font-size: 0.75rem;
+
+  opacity: 0.5;
+}
+
+.workout-check {
+  display: grid;
+  place-items: center;
+
+  flex: none;
+
+  color: var(--color-primary);
+}
+
+.workout-detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+}
+
+.workout-card {
+  margin-top: 1.5rem;
+
+  padding: 1.3rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  background: var(--color-base-100);
+
+  box-shadow:
+    0 3px 14px
+    rgb(0 0 0 / 0.035);
+}
+
+.workout-detail-grid .workout-card {
+  margin-top: 0;
+}
+
+.workout-card h2 {
+  margin-top: 0.3rem;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.workout-exercise-list {
+  margin-top: 1rem;
+}
+
+.workout-exercise {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: 0.9rem 0;
+
+  border-bottom:
+    1px solid var(--color-base-300);
+}
+
+.workout-exercise:last-child {
+  border-bottom: 0;
+}
+
+.workout-exercise strong {
+  font-size: 0.85rem;
+}
+
+.workout-exercise p {
+  margin-top: 0.25rem;
+
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  opacity: 0.45;
+}
+
+.workout-exercise > span {
+  flex: none;
+
+  padding: 0.35rem 0.6rem;
+
+  border-radius: 0.7rem;
+
+  background: var(--color-base-200);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.workout-week-row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(8, minmax(0, 1fr));
+
+  gap: 0.5rem;
+
+  margin-top: 1rem;
+}
+
+.workout-week {
+  display: flex;
+
+  min-height: 70px;
+
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 0.6rem;
+
+  border: 1px solid var(--color-base-300);
+  border-radius: 0.9rem;
+
+  text-align: center;
+}
+
+.workout-week span {
+  font-size: 0.62rem;
+
+  opacity: 0.45;
+}
+
+.workout-week strong {
+  margin-top: 0.25rem;
+
+  font-size: 0.78rem;
+}
+
+.workout-week.active {
+  border-color:
+    color-mix(
+      in oklab,
+      var(--color-primary) 50%,
+      var(--color-base-300)
+    );
+
+  background:
+    color-mix(
+      in oklab,
+      var(--color-primary) 10%,
+      var(--color-base-100)
+    );
+}
+
+.workout-note {
+  margin-top: 0.7rem;
+
+  max-width: 42rem;
+
+  font-size: 0.82rem;
+  line-height: 1.7;
+
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .workout-grid,
+  .workout-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-week-row {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .workout-page {
+    padding: 1.25rem 1rem;
+  }
+
+  .workout-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-week-picker {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .workout-week-row {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
